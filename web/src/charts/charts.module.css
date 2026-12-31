@@ -1,0 +1,510 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.figure {
+  --equity: var(--value-positive);
+  margin: 0;
+  position: relative;
+}
+.figure[data-direction="down"] {
+  --equity: var(--value-negative);
+}
+.figure[data-direction="flat"] {
+  --equity: var(--text-secondary);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.toolbar[data-quiet="true"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.range {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: var(--type-label);
+}
+
+.range button {
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  border: none;
+  padding: 5px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.range button[aria-pressed="true"] {
+  background: var(--surface-selected);
+  color: var(--text-primary);
+}
+
+.plot {
+  display: block;
+  width: 100%;
+  height: var(--chart-height);
+}
+
+@media (max-width: 640px) {
+  .plot {
+    height: var(--chart-mobile-height);
+  }
+}
+
+.range button:focus-visible,
+.plot:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.grid {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  fill: none;
+}
+
+.reference {
+  fill: none;
+  stroke: var(--text-caption);
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.baseline {
+  stroke: var(--border-default);
+  stroke-width: 1;
+}
+
+.equityLine {
+  fill: none;
+  stroke: var(--equity);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.equityArea {
+  fill: var(--equity);
+  fill-opacity: 0.08;
+}
+
+.ddArea {
+  fill: var(--value-negative);
+  fill-opacity: 0.3;
+}
+
+.ddLine {
+  fill: none;
+  stroke: var(--value-negative);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.buy {
+  fill: var(--value-positive);
+}
+
+.sell {
+  fill: var(--value-negative);
+}
+
+.crosshair {
+  stroke: var(--text-primary);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.crossDot {
+  fill: var(--text-primary);
+  stroke: var(--surface-page);
+  stroke-width: 2;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--type-caption);
+  color: var(--text-caption);
+  margin-top: 4px;
+}
+
+.readout {
+  margin-top: 4px;
+  font-size: var(--type-label);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--type-caption);
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.legend .buy {
+  color: var(--value-positive);
+}
+
+.legend .sell {
+  color: var(--value-negative);
+}
+
+.legend > span {
+  white-space: nowrap;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--empty-chart-height);
+  color: var(--text-caption);
+}
+
+.band {
+  position: relative;
+  display: flex;
+  height: 26px;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-label);
+}
+
+.segmentShort {
+  display: none;
+}
+@media (max-width: 767px) {
+  .segmentDetail {
+    display: none;
+  }
+  .segmentShort {
+    display: inline;
+  }
+}
+.seg {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+.segRegular {
+  background: var(--tone-info-bg);
+  color: var(--tone-info-fg);
+}
+
+.bandOff .seg {
+  background: var(--surface-raised);
+  color: var(--text-disabled);
+}
+
+.offLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.endTick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  background: var(--border-default);
+}
+
+.now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--text-primary);
+}
+
+.stats {
+  margin: var(--space-2) 0 0;
+}
+
+.oneLine {
+  position: relative;
+  margin-top: var(--space-3);
+}
+.oneLine .readout {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+}
+.rangeLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-variant-numeric: tabular-nums;
+}
+.rangeLine b {
+  color: var(--text-primary);
+  font-weight: var(--weight-label);
+}
+.rangeLine small {
+  color: var(--text-caption);
+  font-size: 12px;
+}
+.rangeLine[data-covered="true"] {
+  visibility: hidden;
+}
+
+.stats dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+
+.stats div {
+  min-width: 0;
+}
+
+.stats dt {
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  color: var(--text-caption);
+  white-space: nowrap;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--type-label);
+  line-height: var(--line-label);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frame {
+  --axis-width: 68px;
+  display: grid;
+  grid-template-columns: var(--axis-width) minmax(0, 1fr);
+}
+
+.axisColumn {
+  position: relative;
+}
+
+.valueAxis {
+  position: absolute;
+  inset: 0;
+}
+
+.valueAxis span,
+.timeAxis span {
+  position: absolute;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.valueAxis span {
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.plotWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.timeAxis {
+  grid-column: 2;
+  position: relative;
+  height: 20px;
+}
+
+.timeAxis span {
+  top: 6px;
+  transform: translateX(-50%);
+}
+
+.timeAxis span:first-child {
+  transform: none;
+}
+
+.timeAxis span:last-child:not(:first-child) {
+  transform: translateX(-100%);
+}
+
+.axisName {
+  align-self: center;
+  color: var(--text-caption);
+  font-size: 12px;
+}
+
+.bandName {
+  align-self: center;
+  margin-top: var(--space-2);
+  color: var(--text-caption);
+  font-size: 12px;
+}
+
+.bandTrack {
+  position: relative;
+  height: 24px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bandTrack li {
+  position: absolute;
+  inset-block: 0;
+  padding: 0 var(--space-2);
+  border-radius: 4px;
+  border-inline-end: 2px solid var(--surface-panel);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bandTrack li[data-tone="strong"] {
+  background: var(--surface-selected);
+  color: var(--text-primary);
+}
+
+.bandTrack li[data-tone="held"] {
+  background: color-mix(in srgb, var(--value-positive) 26%, var(--surface-panel));
+  color: var(--text-primary);
+}
+
+.mddBand {
+  fill: var(--text-secondary);
+  fill-opacity: 0.07;
+}
+
+.mddLevel {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.mddPeak,
+.mddTrough {
+  fill: var(--surface-page);
+  stroke: var(--text-secondary);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.mddLabel {
+  position: absolute;
+  right: 6px;
+  transform: translateY(calc(-100% - 2px));
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--surface-panel) 80%, transparent);
+  padding: 1px 4px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  top: 6px;
+  padding: 6px 8px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(10px);
+}
+
+.tooltip[data-side="left"] {
+  transform: translateX(calc(-100% - 10px));
+}
+
+.tooltip div:first-child {
+  color: var(--text-secondary);
+}
+
+.caption {
+  margin: 6px 0 0;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .stats dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .frame {
+    --axis-width: 54px;
+  }
+
+  .valueAxis span {
+    font-size: 11px;
+  }
+
+  .timeAxis span:nth-child(even) {
+    display: none;
+  }
+
+  .tooltip {
+    display: none;
+  }
+}

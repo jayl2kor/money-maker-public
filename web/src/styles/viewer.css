@@ -1,0 +1,160 @@
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 0 26px 32px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.mast,
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mast {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 19px 0;
+}
+.mast strong {
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+}
+.mast span {
+  font-size: 0.8rem;
+  color: var(--tone-info-fg);
+  background: var(--tone-info-bg);
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+.heading {
+  margin-top: 10px;
+}
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+.heading p {
+  margin: 4px 0 0;
+}
+.heading h1 span,
+.heading p,
+.note,
+footer,
+th {
+  color: var(--text-secondary);
+}
+fieldset {
+  margin: 0;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  min-width: 0;
+}
+legend {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+}
+fieldset button {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 5px 14px;
+}
+button[aria-pressed="true"] {
+  background: var(--tone-info-bg);
+  color: var(--tone-info-fg);
+}
+.message {
+  margin: 0 0 6px;
+  color: var(--accent-hover);
+  line-height: 1.6;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.metrics > div {
+  padding: 16px 20px;
+  display: grid;
+  gap: 4px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+th,
+td {
+  text-align: right;
+  padding: 12px 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+th {
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+[data-side="buy"] {
+  color: var(--value-positive);
+}
+[data-side="sell"] {
+  color: var(--value-negative);
+}
+footer,
+.note {
+  font-size: 0.8rem;
+}
+@media (max-width: 700px) {
+  main {
+    padding: 0 14px 24px;
+    gap: 12px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .metrics > div {
+    padding: 12px;
+  }
+  fieldset {
+    width: 100%;
+  }
+  fieldset button {
+    flex: 1;
+    padding: 4px;
+    font-size: 0.82rem;
+  }
+  .note {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 540px) {
+  th,
+  td {
+    padding: 10px 3px;
+    font-size: 0.75rem;
+  }
+  th:first-child,
+  td:first-child {
+    padding-left: 0;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+}
